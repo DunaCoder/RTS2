@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d26q280uqn1if"]
+
+[ext_resource type="Script" uid="uid://b5x7x5joaiij3" path="res://maps/map1/map.gd" id="1_0veho"]
+[ext_resource type="Texture2D" uid="uid://3ixl831q256o" path="res://icon.svg" id="2_onyil"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xm2m"]
+albedo_texture = ExtResource("2_onyil")
+uv1_scale = Vector3(6, 6, 6)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_h2yge"]
+size = Vector2(250, 250)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="map" type="Node3D" unique_id=84774503]
+script = ExtResource("1_0veho")
+
+[node name="world" type="Node3D" parent="." unique_id=56269621]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="world" unique_id=1144743933]
+material_override = SubResource("StandardMaterial3D_0xm2m")
+mesh = SubResource("PlaneMesh_h2yge")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="world" unique_id=113840045]
+environment = SubResource("Environment_h2yge")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="world" unique_id=1489669755]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Node3D" type="Node3D" parent="." unique_id=316646408]
+
+[node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=1736628560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.9374695, 0)
